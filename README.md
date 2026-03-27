@@ -1,6 +1,6 @@
 # Plugin Template
 
-Template de référence pour créer un plugin compatible avec **creopse/creopse**.
+Reference template for creating a plugin compatible with **creopse/creopse**.
 
 ---
 
@@ -8,13 +8,13 @@ Template de référence pour créer un plugin compatible avec **creopse/creopse*
 
 ```sh
 plugin-name/
-  plugin.json                  ← manifest (obligatoire)
-  composer.json                ← deps de dev + scripts de build
-  scoper.inc.php               ← config PHP-Scoper
+  plugin.json                  ← manifest (required)
+  composer.json                ← dev deps + build scripts
+  scoper.inc.php               ← PHP-Scoper config
   bin/
-    package.php                ← génère le ZIP installable
+    package.php                ← generates the installable ZIP
   src/
-    PluginNamePlugin.php       ← point d\'entrée, implémente PluginInterface
+    PluginNamePlugin.php       ← entry point, implements PluginInterface
     Http/Controllers/
     Models/
     Events/
@@ -25,51 +25,51 @@ plugin-name/
     migrations/
   config/
     plugin-name.php
-  resources/                   ← assets si nécessaire
+  resources/                   ← assets if needed
   tests/
-  dist/                        ← ZIP généré (gitignored)
-  build/                       ← vendor scopé (gitignored)
+  dist/                        ← generated ZIP (gitignored)
+  build/                       ← scoped vendor (gitignored)
 ```
 
 ---
 
-## Démarrage rapide
+## Quick Start
 
-### 1. Renommer le template
+### 1. Rename the template
 
-Remplacer toutes les occurrences de :
+Replace all occurrences of:
 
-| Placeholder        | Remplacer par                     |
+| Placeholder        | Replace with                      |
 |--------------------|-----------------------------------|
-| `vendor`           | Ton namespace vendor              |
-| `plugin-name`      | Le nom de ton plugin (kebab).     |
-| `PluginName`       | Le nom de ton plugin (PascalCase) |
-| `VendorPluginName` | Préfixe PHP-Scoper unique         |
+| `vendor`           | Your vendor namespace             |
+| `plugin-name`      | Your plugin name (kebab-case)     |
+| `PluginName`       | Your plugin name (PascalCase)     |
+| `VendorPluginName` | Unique PHP-Scoper prefix          |
 
-### 2. Implémenter le plugin
+### 2. Implement the plugin
 
-Éditer `src/PluginNamePlugin.php` — c'est le seul fichier obligatoire.
-Les autres fichiers (routes, migrations, config, events) sont optionnels.
+Edit `src/PluginNamePlugin.php` — this is the only required file.
+All other files (routes, migrations, config, events) are optional.
 
-### 3. Déclarer les routes
+### 3. Declare routes
 
-Préfixer tes routes avec `vendor/plugin-name` pour éviter les collisions :
+Prefix your routes with `vendor/plugin-name` to avoid collisions:
 
 ```php
 // routes/api.php
 Route::prefix('vendor/plugin-name')->group(function () {
-    // tes endpoints
+    // your endpoints
 });
 ```
 
-### 4. S'abonner aux événements du core
+### 4. Subscribe to core events
 
 ```php
-// Dans PluginNamePlugin::registerHooks()
+// Inside PluginNamePlugin::registerHooks()
 $manager->addHook('core.some.event', [SomeListener::class, 'handle']);
 ```
 
-### 5. Déclarer des dépendances inter-plugins
+### 5. Declare inter-plugin dependencies
 
 ```php
 public function getDependencies(): array
@@ -78,22 +78,22 @@ public function getDependencies(): array
 }
 ```
 
-Le PluginManager vérifie que les dépendances sont chargées **avant** de booter ton plugin.
+The PluginManager verifies that all dependencies are loaded **before** booting your plugin.
 
 ---
 
-## Gestion des dépendances tierces
+## Managing third-party dependencies
 
-> **Règle d'or** : ne pas bundler ce que le core fournit déjà (Laravel, Illuminate, creopse/creopse).
+> **Golden rule**: do not bundle what the core already provides (Laravel, Illuminate, creopse/creopse).
 
-Si ton plugin a des dépendances Composer propres :
+If your plugin has its own Composer dependencies:
 
-1. Les ajouter dans `composer.json` sous `require`
-2. Configurer `scoper.inc.php` avec un préfixe unique
-3. Lancer `composer scope` — génère `build/vendor/` avec les namespaces préfixés
-4. Le `build/vendor/autoload.php` est automatiquement chargé par le PluginManager
+1. Add them under `require` in `composer.json`
+2. Configure `scoper.inc.php` with a unique prefix
+3. Run `composer scope` — generates `build/vendor/` with prefixed namespaces
+4. The `build/vendor/autoload.php` is automatically loaded by the PluginManager
 
-Sans PHP-Scoper, deux plugins bundlant la même lib en versions différentes produiront des conflits silencieux.
+Without PHP-Scoper, two plugins bundling the same library at different versions will produce silent conflicts.
 
 ---
 
@@ -103,18 +103,18 @@ Sans PHP-Scoper, deux plugins bundlant la même lib en versions différentes pro
 # Tests
 composer test
 
-# Scope les dépendances + génère le ZIP installable
+# Scope dependencies + generate installable ZIP
 composer build
 
-# ZIP final dans dist/
+# Final ZIP in dist/
 dist/vendor-plugin-name-1.0.0.zip
 ```
 
-Le ZIP est directement uploadable via l'interface d'administration.
+The ZIP can be uploaded directly via the administration interface.
 
 ---
 
-## Contrat PluginInterface
+## PluginInterface contract
 
 ```php
 interface PluginInterface
@@ -126,24 +126,24 @@ interface PluginInterface
 }
 ```
 
-### API disponible sur `PluginManager`
+### Available API on `PluginManager`
 
-| Méthode                                     | Description                                           |
-|---------------------------------------------|-------------------------------------------------------|
-| `registerRoutes(string $path)`              | Enregistre un fichier de routes sous le prefix `/api` |
-| `registerMigrations(string $path)`          | Déclare un dossier de migrations                      |
-| `registerConfig(string $key, string $path)` | Injecte une config accessible via `config($key)`      |
-| `addHook(string $event, callable $cb)`      | S'abonne à un événement du core                       |
-| `hasPlugin(string $id): bool`               | Vérifie qu'un autre plugin est chargé                 |
+| Method                                      | Description                                              |
+|---------------------------------------------|----------------------------------------------------------|
+| `registerRoutes(string $path)`              | Registers a routes file under the `/api` prefix          |
+| `registerMigrations(string $path)`          | Declares a migrations directory                          |
+| `registerConfig(string $key, string $path)` | Injects a config accessible via `config($key)`           |
+| `addHook(string $event, callable $cb)`      | Subscribes to a core event                               |
+| `hasPlugin(string $id): bool`               | Checks whether another plugin is loaded                  |
 
 ---
 
-## Checklist avant distribution
+## Pre-distribution checklist
 
-- [ ] `plugin.json` complet et valide
-- [ ] ID unique au format `vendor/plugin-name`
-- [ ] Préfixe PHP-Scoper unique dans `scoper.inc.php`
-- [ ] Routes préfixées avec `vendor/plugin-name`
-- [ ] Tests passants (`composer test`)
-- [ ] ZIP généré avec `composer build`
-- [ ] Testé en installation fraîche via l'UI
+- [ ] `plugin.json` complete and valid
+- [ ] Unique ID in `vendor/plugin-name` format
+- [ ] Unique PHP-Scoper prefix in `scoper.inc.php`
+- [ ] Routes prefixed with `vendor/plugin-name`
+- [ ] Passing tests (`composer test`)
+- [ ] ZIP generated with `composer build`
+- [ ] Tested on a fresh install via the UI

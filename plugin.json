@@ -1,0 +1,17 @@
+{
+    "id": "vendor/plugin-name",
+    "name": "Plugin Name",
+    "version": "1.0.0",
+    "description": "A short description of what this plugin does.",
+    "author": "Vendor Name",
+    "plugin": "Vendor\\PluginName\\PluginNamePlugin",
+    "dependencies": {},
+    "autoload": {
+        "psr-4": {
+            "Vendor\\PluginName\\": "src/"
+        }
+    },
+    "extra": {
+        "min-core-version": "1.0.0"
+    }
+}

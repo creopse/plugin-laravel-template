@@ -25,7 +25,7 @@ plugin-name/
     migrations/
   config/
     plugin-name.php
-  resources/                   ← assets if needed
+  frontend/                    ← paste your Vite build output here before packaging
   tests/
   dist/                        ← generated ZIP (gitignored)
   build/                       ← scoped vendor (gitignored)
@@ -97,6 +97,27 @@ Without PHP-Scoper, two plugins bundling the same library at different versions 
 
 ---
 
+## Frontend
+
+The frontend is Vue or React app built with Vite and is based on the [Creopse](https://github.com/creopse) plugin templates.
+
+Build your frontend separately, then copy the **entire contents** of your build into the `frontend/` folder before running `composer build`.
+
+```sh
+your-frontend-project/
+  plugin-name/                        ← output of `vite build`
+    remoteEntry.js
+    assets/
+
+→ copy plugin-name/* into plugin-name/frontend/
+```
+
+At install time, the core extracts `frontend/` into `public/creopse/plugins/vendor-plugin-name/`, making the remote available in the admin panel.
+
+The `frontend/` folder is optional — a backend-only plugin can omit it entirely.
+
+---
+
 ## Build & distribution
 
 ```bash
@@ -111,6 +132,15 @@ dist/vendor-plugin-name-1.0.0.zip
 ```
 
 The ZIP can be uploaded directly via the administration interface.
+
+### ZIP contents
+
+```sh
+vendor-plugin-name-1.0.0.zip
+  plugin.json
+  backend/                     ← PHP source + scoped vendor
+  frontend/                    ← Vite build output (optional)
+```
 
 ---
 
@@ -144,6 +174,7 @@ interface PluginInterface
 - [ ] Unique ID in `vendor/plugin-name` format
 - [ ] Unique PHP-Scoper prefix in `scoper.inc.php`
 - [ ] Routes prefixed with `vendor/plugin-name`
+- [ ] Frontend build copied into `frontend/` (if applicable)
 - [ ] Passing tests (`composer test`)
 - [ ] ZIP generated with `composer build`
 - [ ] Tested on a fresh install via the UI

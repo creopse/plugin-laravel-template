@@ -105,16 +105,16 @@ Build your frontend separately, then copy the **entire contents** of your build 
 
 ```sh
 your-frontend-project/
-  plugin-name/                        ← output of `vite build`
+  vendor-plugin-name/                        ← output of `vite build`
     remoteEntry.js
     assets/
 
-→ copy plugin-name/* into plugin-name/frontend/
+→ copy vendor-plugin-name/* into vendor-plugin-name/frontend/
 ```
 
 At install time, the core extracts `frontend/` into `public/creopse/plugins/vendor-plugin-name/`, making the remote available in the admin panel.
 
-The `frontend/` folder is optional — a backend-only plugin can omit it entirely.
+The `frontend/` folder is required.
 
 ---
 

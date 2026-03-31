@@ -1,4 +1,5 @@
 vendor/
 build/
 dist/
+frontend/
 .phpunit.cache/

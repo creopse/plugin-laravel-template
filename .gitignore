@@ -3,3 +3,4 @@ build/
 dist/
 frontend/
 .phpunit.cache/
+.DS_Store

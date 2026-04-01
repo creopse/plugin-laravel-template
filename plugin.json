@@ -1,9 +1,13 @@
 {
     "id": "vendor/plugin-name",
     "name": "Plugin Name",
+    "description": {
+        "en": "An example plugin for Creopse platform",
+        "fr": "Un exemple de plugin pour la plateforme Creopse"
+    },
     "version": "1.0.0",
-    "description": "A short description of what this plugin does.",
-    "author": "Vendor Name",
+    "author": "Vendor",
+    "license": "MIT",
     "plugin": "Vendor\\PluginName\\PluginNamePlugin",
     "dependencies": {},
     "autoload": {

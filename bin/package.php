@@ -31,6 +31,11 @@ if (file_exists($frontendManifestPath)) {
         exit(1);
     }
 
+    // Remove frontend dev URL
+    if (array_key_exists('frontend_dev_url', $pluginJson)) {
+        unset($pluginJson['frontend_dev_url']);
+    }
+
     // Backend fields take precedence for shared keys (id, version, etc.)
     // Frontend-specific fields are merged in
     $frontendOnly = array_diff_key($frontendManifest, $pluginJson);

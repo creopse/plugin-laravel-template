@@ -168,6 +168,29 @@ interface PluginInterface
 
 ---
 
+## Development setup
+
+### Intelephense
+
+This template uses php-scoper which prefixes dependencies with `Isolated\` at build time.
+A stub file is provided at `stubs/isolated.php` to help Intelephense resolve these types.
+
+Add the following to your VS Code settings, adjusting the paths to match your local setup:
+
+```json
+{
+    "intelephense.environment.includePaths": [
+        "/absolute/path/to/creopse/vendor",
+        "/absolute/path/to/creopse/src",
+        "/absolute/path/to/your-plugin/stubs"
+    ]
+}
+```
+
+Run `composer scope` at least once before expecting full autocompletion on scoped dependencies.
+
+---
+
 ## Pre-distribution checklist
 
 - [ ] `plugin.json` complete and valid

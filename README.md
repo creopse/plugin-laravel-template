@@ -26,7 +26,7 @@ plugin-name/
   config/
     plugin-name.php
   frontend/                    ← paste your Vite build output here before packaging
-  tests/
+  tests/                       ← has its own composer.json, never shipped in the ZIP
   dist/                        ← generated ZIP (gitignored)
   build/                       ← scoped vendor (gitignored)
 ```
@@ -121,7 +121,8 @@ The `frontend/` folder is optional — a backend-only plugin can omit it entirel
 ## Build & distribution
 
 ```bash
-# Tests
+# Tests, in a real Creopse installed under tests/vendor (the first command once)
+composer test:install
 composer test
 
 # Scope dependencies + generate installable ZIP

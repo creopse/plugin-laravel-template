@@ -1,4 +1,5 @@
 vendor/
+tests/composer.lock
 build/
 dist/
 frontend/

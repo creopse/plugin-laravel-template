@@ -7,8 +7,6 @@
         "php": "^8.2"
     },
     "require-dev": {
-        "mockery/mockery": "^1.6",
-        "phpunit/phpunit": "^11.0",
         "humbug/php-scoper": "^0.18"
     },
     "autoload": {
@@ -16,13 +14,9 @@
             "Vendor\\PluginName\\": "src/"
         }
     },
-    "autoload-dev": {
-        "psr-4": {
-            "Vendor\\PluginName\\Tests\\": "tests/"
-        }
-    },
     "scripts": {
-        "test":  "phpunit",
+        "test:install": "@composer update -d tests",
+        "test":  "tests/vendor/bin/phpunit",
         "scope": "php-scoper add-prefix --config=scoper.inc.php --output-dir=build/vendor --force",
         "build": [
             "@scope",

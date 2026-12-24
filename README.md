@@ -43,4 +43,4 @@ The workflow of this repository does the same for the three kinds.
 
 ## Licence
 
-[MIT](LICENSE). A plugin made from this template is yours: choose its licence.
+[MIT-0](LICENSE): a plugin made from this template is yours. Choose its licence, with no notice of ours to keep. Creopse itself has [its own licence](https://github.com/creopse/laravel-package/blob/master/LICENSE.md).

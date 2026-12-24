@@ -11,7 +11,7 @@
 | ZIP structure:
 |   plugin.json
 |   backend/        ← PHP source + scoped vendor (build/vendor/)
-|   frontend/       ← Vite build output (optional)
+|   frontend/       ← build of the Vue or React template (optional)
 */
 $root    = __DIR__ . '/../';
 $distDir = $root . 'dist';
@@ -19,31 +19,38 @@ $distDir = $root . 'dist';
 // Read backend manifest
 $pluginJson = json_decode(file_get_contents($root . 'plugin.json'), true);
 
-// Merge frontend manifest if present
-$frontendManifestPath = $root . 'frontend/manifest.jsonc';
+// Only of use while developing: a site must not look for a server of the author's machine
+unset($pluginJson['frontend_dev_url']);
+
+// Merge the manifest written by the build of the frontend, if any
+$frontendManifestPath = $root . 'frontend/manifest.json';
 if (file_exists($frontendManifestPath)) {
-    $raw             = file_get_contents($frontendManifestPath);
-    $stripped        = preg_replace('~//[^\n]*|/\*.*?\*/~s', '', $raw);
-    $frontendManifest = json_decode($stripped, true);
+    $frontendManifest = json_decode(file_get_contents($frontendManifestPath), true);
 
-    if (json_last_error() !== JSON_ERROR_NONE) {
-        echo "Error: could not parse frontend/manifest.jsonc — " . json_last_error_msg() . "\n";
-        exit(1);
+    if (!is_array($frontendManifest)) {
+        fail('could not parse frontend/manifest.json — ' . json_last_error_msg());
     }
-
-    // Remove frontend dev URL
-    if (array_key_exists('frontend_dev_url', $pluginJson)) {
-        unset($pluginJson['frontend_dev_url']);
+    if (empty($frontendManifest['modules'])) {
+        fail('frontend/manifest.json has no modules — build the frontend with `pnpm build`');
+    }
+    if ($frontendManifest['id'] !== $pluginJson['id']) {
+        fail("the frontend is the one of {$frontendManifest['id']}, not of {$pluginJson['id']}");
+    }
+    foreach ([...array_values($frontendManifest['modules']), ...$frontendManifest['styles'] ?? []] as $file) {
+        if (!is_file($root . 'frontend/' . $file)) {
+            fail("frontend/$file is missing — copy the whole build");
+        }
     }
 
     // Backend fields take precedence for shared keys (id, version, etc.)
-    // Frontend-specific fields are merged in
-    $frontendOnly = array_diff_key($frontendManifest, $pluginJson);
-    $pluginJson   = array_merge($pluginJson, $frontendOnly);
+    unset($frontendManifest['development']);
+    $pluginJson += $frontendManifest;
 
-    echo "Merged frontend/manifest.jsonc into plugin.json.\n";
+    echo "Merged frontend/manifest.json into plugin.json.\n";
+} elseif (is_dir($root . 'frontend')) {
+    fail('frontend/ has no manifest.json — copy the whole build');
 } else {
-    echo "Notice: no frontend/manifest.jsonc found — skipping merge.\n";
+    echo "Notice: no frontend/ folder found — backend only.\n";
 }
 
 $id      = str_replace('/', '-', $pluginJson['id']);
@@ -77,15 +84,19 @@ foreach ($backend as $source => $target) {
 // Frontend — optional Vite build output
 $frontendPath = realpath($root . 'frontend');
 if ($frontendPath && is_dir($frontendPath)) {
-    addDirectory($zip, $frontendPath, 'frontend/', ['manifest.jsonc']);
-} else {
-    echo "Notice: no frontend/ folder found — skipping.\n";
+    addDirectory($zip, $frontendPath, 'frontend/', ['manifest.json']);
 }
 
 $zip->close();
 echo "Built: $zipName\n";
 
 // -------------------------------------------------------------------------
+function fail(string $message): never
+{
+    fwrite(STDERR, "Error: $message.\n");
+    exit(1);
+}
+
 function addDirectory(ZipArchive $zip, string $dir, string $base, array $exclude = []): void
 {
     $iterator = new RecursiveIteratorIterator(
@@ -93,7 +104,7 @@ function addDirectory(ZipArchive $zip, string $dir, string $base, array $exclude
     );
     foreach ($iterator as $file) {
         if (in_array($file->getFilename(), $exclude)) continue;
-        $relative = $base . str_replace($dir, '', $file->getPathname());
-        $zip->addFile($file->getPathname(), ltrim($relative, '/\\'));
+        $relative = substr($file->getPathname(), strlen($dir) + 1);
+        $zip->addFile($file->getPathname(), $base . str_replace('\\', '/', $relative));
     }
 }

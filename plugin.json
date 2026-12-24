@@ -18,5 +18,5 @@
     "extra": {
         "min-core-version": "1.0.0"
     },
-    "frontend_dev_url": "http://localhost:2160"
+    "frontend_dev_url": "http://localhost:2161"
 }

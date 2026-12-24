@@ -45,6 +45,8 @@ abstract class TestCase extends Orchestra
     protected function defineEnvironment($app): void
     {
         $app['config']->set('database.default', 'testing');
+        // For the sessions of the public pages and the secret settings
+        $app['config']->set('app.key', 'base64:' . base64_encode(random_bytes(32)));
         $app['config']->set('auth.guards.admin', ['driver' => 'session', 'provider' => 'admin_users']);
         $app['config']->set('auth.providers.admin_users', ['driver' => 'eloquent', 'model' => User::class]);
 

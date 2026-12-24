@@ -79,7 +79,9 @@ public function getDependencies(): array
 }
 ```
 
-The PluginManager verifies that all dependencies are loaded **before** booting your plugin.
+They start before your plugin, which can only be enabled once they run in a version that suits it. The `dependencies` of `plugin.json` must say the same: a site reads them before it runs your code.
+
+`extra.min-core-version` in `plugin.json` is the oldest version of Creopse your plugin works with. An older site refuses it.
 
 ---
 

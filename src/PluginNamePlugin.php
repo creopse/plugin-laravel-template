@@ -20,7 +20,7 @@ class PluginNamePlugin implements PluginInterface
     /**
      * Declare dependencies on other plugins.
      * Key   = plugin id
-     * Value = semver constraint (informational — enforced by PluginManager)
+     * Value = Composer constraint: this plugin only runs with a version that suits it
      *
      * Example: ['vendor/other-plugin' => '^1.0']
      */

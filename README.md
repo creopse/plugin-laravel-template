@@ -25,7 +25,7 @@ plugin-name/
     migrations/
   config/
     plugin-name.php
-  frontend/                    ← paste your Vite build output here before packaging
+  frontend/                    ← build of the frontend, copied here before packaging
   tests/                       ← has its own composer.json, never shipped in the ZIP
   dist/                        ← generated ZIP (gitignored)
   build/                       ← scoped vendor (gitignored)
@@ -43,6 +43,7 @@ Replace all occurrences of:
 |--------------------|-----------------------------------|
 | `vendor`           | Your vendor namespace             |
 | `plugin-name`      | Your plugin name (kebab-case)     |
+| `plugin_name`      | Your plugin name (snake_case)     |
 | `PluginName`       | Your plugin name (PascalCase)     |
 | `VendorPluginName` | Unique PHP-Scoper prefix          |
 
@@ -99,22 +100,38 @@ Without PHP-Scoper, two plugins bundling the same library at different versions 
 
 ## Frontend
 
-The frontend is Vue or React app built with Vite and is based on the [Creopse](https://github.com/creopse) plugin templates.
+The pages and blocks that the plugin adds to the admin panel are a separate project, made from
+[plugin-vue-template](https://github.com/creopse/plugin-vue-template) or
+[plugin-react-template](https://github.com/creopse/plugin-react-template).
+A backend-only plugin can omit it entirely.
 
-Build your frontend separately, then copy the **entire contents** of your build into the `frontend/` folder before running `composer build`.
+**While developing**, link this project into a local site, then enable the plugin in the
+**Plugins** page of the panel:
+
+```bash
+ln -s /path/to/this-project /path/to/your-site/storage/plugins/vendor-plugin-name
+php artisan migrate # in the site, when the plugin has migrations
+```
+
+As long as `pnpm dev` runs in the frontend project, the panel takes the pages from it, and your
+changes show at once. The address is `frontend_dev_url` in `plugin.json`: it is left out of the ZIP.
+Uninstalling a linked plugin removes the link, not your files.
+
+**To distribute**, run `pnpm build` in the frontend project and replace the `frontend/`
+folder here with its own, before `composer build`. Replace it, do not copy over it: the files of
+the former build would be in the ZIP too.
 
 ```sh
 your-frontend-project/
-  frontend/                        ← output of `vite build`
-    remoteEntry.js
+  frontend/                    ← output of `pnpm build`
+    manifest.json              ← merged into plugin.json
     assets/
 
-→ copy frontend/* into your-backend-project/frontend/
+→ becomes your-backend-project/frontend/
 ```
 
-At install time, the core extracts `frontend/` into `public/creopse/plugins/vendor-plugin-name/`, making the remote available in the admin panel.
-
-The `frontend/` folder is optional — a backend-only plugin can omit it entirely.
+At install time, the core puts it in `public/creopse/plugins/vendor-plugin-name/`, where the
+admin panel reads it.
 
 ---
 
@@ -140,7 +157,7 @@ The ZIP can be uploaded directly via the administration interface.
 vendor-plugin-name-1.0.0.zip
   plugin.json
   backend/                     ← PHP source + scoped vendor
-  frontend/                    ← Vite build output (optional)
+  frontend/                    ← build of the frontend (optional)
 ```
 
 ---

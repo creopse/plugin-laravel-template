@@ -1,0 +1,8 @@
+{
+    "name": "vendor-name/plugin-name-tools",
+    "description": "Renames the libraries put in the ZIP. Installed when the plugin has some.",
+    "type": "project",
+    "require": {
+        "humbug/php-scoper": "^0.18"
+    }
+}

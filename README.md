@@ -40,3 +40,7 @@ composer package
 ```
 
 The workflow of this repository does the same for the three kinds.
+
+## Licence
+
+[MIT](LICENSE). A plugin made from this template is yours: choose its licence.

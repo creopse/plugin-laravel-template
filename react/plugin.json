@@ -1,0 +1,52 @@
+{
+    "id": "vendor-name/plugin-name",
+    "name": "Plugin Name",
+    "description": {
+        "en": "An example of a Creopse plugin",
+        "fr": "Un exemple d'extension pour Creopse"
+    },
+    "version": "1.0.0",
+    "author": "Vendor Name",
+    "plugin": "VendorName\\PluginName\\PluginNamePlugin",
+    "autoload": {
+        "psr-4": {
+            "VendorName\\PluginName\\": "src/"
+        }
+    },
+    "dependencies": {},
+    "extra": {
+        "min-core-version": "0.4.0"
+    },
+    "navIcon": "carbon:notebook",
+    "indexPageName": "Notes",
+    "pages": [
+        {
+            "name": "Notes",
+            "path": "/notes",
+            "title": {
+                "en": "Notes",
+                "fr": "Notes"
+            },
+            "icon": "carbon:notebook",
+            "permission": "vendor-name-plugin-name.manage",
+            "module": "./panel/pages/Notes.tsx"
+        }
+    ],
+    "dashboard": {
+        "permission": "vendor-name-plugin-name.manage",
+        "module": "./panel/components/Dashboard.tsx"
+    },
+    "settings": {
+        "fields": [
+            {
+                "key": "followArticles",
+                "type": "boolean",
+                "label": {
+                    "en": "Write a note for each published article",
+                    "fr": "Écrire une note pour chaque article publié"
+                },
+                "default": false
+            }
+        ]
+    }
+}

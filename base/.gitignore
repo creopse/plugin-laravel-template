@@ -1,0 +1,14 @@
+/vendor/
+/tests/vendor/
+/tests/composer.lock
+/tools/vendor/
+/tools/composer.lock
+/node_modules/
+/frontend/
+/build/
+/dist/
+/.hot
+/auto-imports.d.ts
+.phpunit.cache/
+*.log
+.DS_Store

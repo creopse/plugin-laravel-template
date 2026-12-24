@@ -2,29 +2,53 @@ name: CI
 
 on:
   push:
-    branches: [master, main]
+    branches: [master]
   pull_request:
 
 permissions:
   contents: read
 
 jobs:
-  test:
+  # Each kind of plugin, from the template to its ZIP
+  plugin:
     runs-on: ubuntu-latest
     strategy:
+      fail-fast: false
       matrix:
-        php: ['8.3', '8.4', '8.5']
+        kind: [vue, react, server]
+
+    defaults:
+      run:
+        working-directory: plugin
 
     steps:
       - uses: actions/checkout@v4
 
+      - run: .github/assemble.sh ${{ matrix.kind }} "$GITHUB_WORKSPACE/plugin"
+        working-directory: .
+
       - uses: shivammathur/setup-php@v2
         with:
-          php-version: ${{ matrix.php }}
+          php-version: '8.4'
           coverage: none
 
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+
       - run: composer validate --no-check-publish
-
-      - run: composer test:install -- --prefer-dist --no-interaction --no-progress
-
+      - run: composer setup -- --no-interaction --no-progress
       - run: composer test
+
+      - if: matrix.kind != 'server'
+        run: |
+          pnpm install
+          pnpm run --if-present lint
+          pnpm check:ts
+          pnpm test
+
+      - run: composer package

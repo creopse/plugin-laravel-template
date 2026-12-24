@@ -1,7 +1,4 @@
-vendor/
-tests/composer.lock
-build/
-dist/
-frontend/
-.phpunit.cache/
 .DS_Store
+.phpunit.cache/
+/frontend/
+node_modules/

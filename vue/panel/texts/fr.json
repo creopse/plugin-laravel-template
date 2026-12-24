@@ -1,0 +1,9 @@
+{
+  "notes": "Notes",
+  "newNote": "Nouvelle note",
+  "add": "Ajouter",
+  "delete": "Supprimer",
+  "empty": "Aucune note pour le moment",
+  "failed": "L'opération a échoué. Réessayez.",
+  "count": "{count} note(s)"
+}

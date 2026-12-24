@@ -1,0 +1,36 @@
+{
+    "name": "vendor-name/plugin-name",
+    "description": "An example of a Creopse plugin",
+    "type": "library",
+    "require": {
+        "php": "^8.2"
+    },
+    "replace": {
+        "creopse/creopse": "*",
+        "illuminate/contracts": "*",
+        "illuminate/database": "*",
+        "illuminate/http": "*",
+        "illuminate/support": "*",
+        "laravel/framework": "*"
+    },
+    "autoload": {
+        "psr-4": {
+            "VendorName\\PluginName\\": "src/"
+        }
+    },
+    "scripts": {
+        "setup": "@composer update -d tests",
+        "test": "tests/vendor/bin/phpunit",
+        "package": "@php bin/package.php"
+    },
+    "scripts-descriptions": {
+        "setup": "Installs Creopse for the tests, once",
+        "test": "Runs the plugin in a real Creopse",
+        "package": "Checks and builds the plugin, and writes its ZIP in dist/"
+    },
+    "config": {
+        "autoloader-suffix": "VendorNamePluginName",
+        "process-timeout": 0,
+        "sort-packages": true
+    }
+}

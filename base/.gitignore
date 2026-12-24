@@ -8,7 +8,6 @@
 /build/
 /dist/
 /.hot
-/auto-imports.d.ts
 .phpunit.cache/
 *.log
 .DS_Store

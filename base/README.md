@@ -48,4 +48,4 @@ bin/, tools/          what makes the ZIP
 
 A PHP library is added with `composer require`. It goes in the ZIP under another name, so that it never meets another version of it on the site.
 
-The [guide](https://docs.creopse.com/en/developers/plugins-development/basics) explains the rest.
+The [guide](https://creopse.github.io/docs/developers/plugins-development/basics) explains the rest.

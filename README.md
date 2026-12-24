@@ -7,7 +7,7 @@ npm install -g @creopse/cli
 creopse plugin create acme/shop --panel vue   # or react, or none for PHP code only
 ```
 
-The [guide](https://docs.creopse.com/en/developers/plugins-development/basics) goes from there to a plugin installed on a site.
+The [guide](https://creopse.github.io/docs/developers/plugins-development/basics) goes from there to a plugin installed on a site.
 
 ## What is here
 
